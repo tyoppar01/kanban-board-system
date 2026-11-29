@@ -24,11 +24,8 @@ jobs:
   deploy:
     name: EC2 Deployment
     runs-on: ubuntu-latest
-    # Only deploy if CI passed and triggered from main branch
-    if: |
-      (github.event_name == 'workflow_dispatch') ||
-      (github.event.workflow_run.conclusion == 'success' && 
-       github.event.workflow_run.head_branch == 'main')
+    # CD disabled: no cloud/EC2 account available. Revert this line to re-enable.
+    if: false
     
     # secrets environment variables
     environment:
